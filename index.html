@@ -25,7 +25,7 @@
     #intro { position: fixed; inset: 0; z-index: 10; display: grid; place-content: center; justify-items: center; gap: 1.2rem;
              cursor: pointer; transition: opacity 1s .4s; }
     #intro.open { opacity: 0; pointer-events: none; }
-    .gift { position: relative; width: 150px; height: 150px; border: 0; background: none; cursor: pointer; animation: wiggle 2.4s ease-in-out infinite; }
+    .gift { position: relative; width: 150px; height: 150px; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; animation: shake 2.8s infinite; }
     .gift .box, .gift .lid { position: absolute; left: 0; right: 0; border-radius: 6px;
       background: linear-gradient(90deg, transparent 43%, var(--gold) 43% 57%, transparent 57%), var(--red); }
     .gift .box { bottom: 0; height: 104px; box-shadow: inset 0 14px 18px -10px rgb(0 0 0 / .45); }
@@ -36,14 +36,27 @@
       border: 7px solid var(--gold); border-radius: 50% 50% 10% 50%; }
     .gift .bow::before { right: 0; transform: rotate(-25deg); }
     .gift .bow::after { left: 0; transform: scaleX(-1) rotate(-25deg); }
-    #intro.open .gift { animation: none; }
+    .gift .lid, .gift .bow { animation: rattle 2.8s infinite; }
+    #intro.open .gift, #intro.open .lid, #intro.open .bow { animation: none; }
     #intro.open .lid, #intro.open .bow { transform: translateY(-140px) rotate(-25deg); opacity: 0; }
     #intro.open .box { animation: pop .6s .3s forwards; }
     .to { font: 700 2.4rem 'Caveat', cursive; color: var(--gold); }
-    .hint { font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; opacity: .6; animation: blink 2s infinite; }
-    @keyframes wiggle { 0%, 70%, 100% { transform: rotate(0) } 75% { transform: rotate(-6deg) } 80% { transform: rotate(6deg) } 85% { transform: rotate(-4deg) } 90% { transform: rotate(2deg) } }
+    .hint { font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; opacity: .6; }
+    /* SHAKE, SHAKE, SHAKE, stop: each shake tips it over a bottom corner and lifts it, gravity brings it down (ease-in)
+       and it lands with a squash; the lid jumps on every landing. 45%-100% is the pause. */
+    @keyframes shake {
+      0%       { transform: none; animation-timing-function: ease-out; }
+      5%       { transform: translateY(-14px) rotate(-10deg); animation-timing-function: ease-in; }
+      10%      { transform: scale(1.07, .92); animation-timing-function: ease-out; }
+      16%      { transform: translateY(-14px) rotate(10deg); animation-timing-function: ease-in; }
+      21%      { transform: scale(1.07, .92); animation-timing-function: ease-out; }
+      27%      { transform: translateY(-14px) rotate(-10deg); animation-timing-function: ease-in; }
+      32%      { transform: scale(1.07, .92); animation-timing-function: ease-out; }
+      38%      { transform: scale(.97, 1.03); }
+      45%, 100% { transform: none; }
+    }
+    @keyframes rattle { 0%, 9%, 14%, 20%, 25%, 31%, 36%, 100% { translate: 0 0; } 11%, 22%, 33% { translate: 0 -7px; } }
     @keyframes pop { to { transform: scale(1.4); opacity: 0 } }
-    @keyframes blink { 50% { opacity: .25 } }
 
     /* chrome */
     #bar { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; z-index: 5; display: flex; gap: 4px; transition: opacity .6s; }
@@ -104,7 +117,11 @@
     @keyframes land { from { opacity: 0; transform: translateY(-30px) rotate(0) scale(1.3) } to { opacity: .9 } }
     @keyframes develop { from { filter: brightness(2.4) sepia(.7) contrast(.35) blur(3px) } }
     @keyframes burns { from { transform: scale(1.1) } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; } }
+    /* reduced motion: entrances jump to their end once (looping them at .01s strobes); the gift's small shake stays */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+      .gift, .gift .lid, .gift .bow { animation-duration: 2.8s !important; animation-iteration-count: infinite !important; }
+    }
   </style>
 </head>
 <body>
