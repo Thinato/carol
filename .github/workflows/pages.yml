@@ -1,4 +1,4 @@
-# Publishes the page to https://lisecki.dev/carol-2026/ (the domain comes from the user site, Thinato/thinato.github.io).
+# Publishes the page to https://lisecki.dev/carol/ (the domain comes from the user site, Thinato/thinato.github.io).
 # Settings > Pages > Source: GitHub Actions. Copied from john's pages.yml, minus the build.
 name: Pages
 
